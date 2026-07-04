@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SambaPOS</title>
+  <style></style>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Font Awesome para iconos reales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE CARGA -->
+  <div id="splash">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" width="120" height="120" fill="white">
+        <path d="M0 50L50 0L100 50L50 100L0 50Z" />
+        <path d="M25 50L50 25L75 50L50 75L25 50Z" />
+      </svg>
+    </div>
+    <h1>SambaPOS</h1>
+    <div class="loader"></div>
+  </div>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="login">
+    <div class="login-container">
+      <div class="login-header" id="datetime"></div>
+
+      <div class="logo">
+        <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+          <path d="M0 50L50 0L100 50L50 100L0 50Z" fill="#E91E63"/>
+          <path d="M25 50L50 25L75 50L50 75L25 50Z" fill="#1A237E"/>
+        </svg>
+        <h1>SambaPOS</h1>
+      </div>
+
+      <div class="pin-entry">
+        <label>ENTER PIN</label>
+        <input type="password" id="pinInput" maxlength="4" placeholder="••••" readonly />
+      </div>
+
+      <div class="keypad">
+        <button data-value="1">1</button>
+        <button data-value="2">2</button>
+        <button data-value="3">3</button>
+        <button data-value="4">4</button>
+        <button data-value="5">5</button>
+        <button data-value="6">6</button>
+        <button data-value="7">7</button>
+        <button data-value="8">8</button>
+        <button data-value="9">9</button>
+        <button id="clear">X</button>
+        <button data-value="0">0</button>
+        <button id="enter">Enter</button>
+      </div>
+
+      <div class="license-info">
+        <p>Licensed To :</p>
+        <p class="pin-hint">Admin PIN: 1234</p>
+        <p class="pin-warning">Changing PIN will hide this hint</p>
+        <button class="power-btn">Power</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CON ICONOS REALES -->
+  <div id="dashboard">
+    <div class="dash-header">
+      <div class="version">SambaPOS 5.7.22</div>
+      <div id="dashTime"></div>
+    </div>
+
+    <div class="grid">
+      <div class="tile" onclick="alert('Work Periods')">
+        <i class="fas fa-calendar-alt"></i>
+        Work Periods
+      </div>
+      <div class="tile" onclick="alert('POS')">
+        <i class="fas fa-desktop"></i>
+        POS
+      </div>
+      <div class="tile" onclick="alert('Tickets')">
+        <i class="fas fa-receipt"></i>
+        Tickets
+      </div>
+      <div class="tile" onclick="alert('Accounts')">
+        <i class="fas fa-calculator"></i>
+        Accounts
+      </div>
+      <div class="tile" onclick="alert('TimeClock')">
+        <i class="fas fa-clock"></i>
+        TimeClock
+      </div>
+      <div class="tile" onclick="alert('Warehouses')">
+        <i class="fas fa-warehouse"></i>
+        Warehouses
+      </div>
+      <div class="tile" onclick="alert('Samba Market')">
+        <i class="fas fa-globe"></i>
+        Samba Market
+      </div>
+      <div class="tile" onclick="alert('Reports')">
+        <i class="fas fa-chart-bar"></i>
+        Reports
+      </div>
+      <div class="tile" onclick="alert('Manage')">
+        <i class="fas fa-cog"></i>
+        Manage
+      </div>
+      <div class="tile logout-tile" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        Logout
+      </div>
+    </div>
+
+    <div class="watermark">
+      Activar Windows<br>Ve a Configuración para activar Windows.
+    </div>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const login = document.getElementById('login');
+    const dashboard = document.getElementById('dashboard');
+    const pinInput = document.getElementById('pinInput');
+    const buttons = document.querySelectorAll('.keypad button[data-value]');
+    const clearBtn = document.getElementById('clear');
+    const enterBtn = document.getElementById('enter');
+    const datetimeEl = document.getElementById('datetime');
+    const dashTimeEl = document.getElementById('dashTime');
+
+    // === CARGA → LOGIN (3 seg) ===
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      setTimeout(() => {
+        splash.style.display = 'none';
+        login.style.display = 'flex';
+        updateTime();
+      }, 1000);
+    }, 3000);
+
+    // === RELOJ EN VIVO (Colombia) ===
+    function updateTime() {
+      const now = new Date();
+      const options = {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+        timeZone: 'America/Bogota'
+      };
+      let formatted = now.toLocaleDateString('es-CO', options)
+        .replace(',', '').replace(/\./g, '')
+        .replace('a. m.', 'a.m.').replace('p. m.', 'p.m.');
+      formatted = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+      datetimeEl.textContent = formatted;
+      dashTimeEl.textContent = formatted;
+    }
+    setInterval(updateTime, 1000);
+
+    // === TECLADO ===
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      if (pinInput.value.length < 4) {
+        pinInput.value += btn.dataset.value;
+      }
+    }));
+
+    clearBtn.addEventListener('click', () => {
+      pinInput.value = pinInput.value.slice(0, -1);
+    });
+
+    enterBtn.addEventListener('click', () => {
+      const pin = pinInput.value;
+      if (pin === '1234') {
+        login.style.display = 'none';
+        dashboard.style.display = 'block';
+      } else if (pin.length === 4) {
+        alert('PIN incorrecto.');
+        pinInput.value = '';
+      } else if (pin.length > 0) {
+        alert('Ingresa un PIN de 4 dígitos.');
+      }
+    });
+
+    // Bloquear entrada manual
+    pinInput.addEventListener('keydown', e => e.preventDefault());
+    pinInput.addEventListener('paste', e => e.preventDefault());
+
+    // === LOGOUT ===
+    function logout() {
+      if (confirm('¿Cerrar sesión?')) {
+        dashboard.style.display = 'none';
+        login.style.display = 'flex';
+        pinInput.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
