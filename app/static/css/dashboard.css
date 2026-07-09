@@ -1,0 +1,72 @@
+/* === DASHBOARD === */
+#dashboard {
+    display: none;
+    min-height: 100vh;
+    background: #f5f7fa;
+    padding: 20px;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.version {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tile {
+    background: #42a5f5;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+    .tile:hover {
+        background: #1e88e5;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(30,136,229,0.3);
+    }
+
+    .tile i {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        color: white;
+    }
+
+.logout-tile {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    background: #42a5f5;
+}
+
+.watermark {
+    text-align: center;
+    margin-top: 30px;
+    color: #aaa;
+    font-size: 0.8rem;
+}

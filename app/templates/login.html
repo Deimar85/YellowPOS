@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YellowPOS</title>
+  <style></style>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css')}}">
+  <!-- Font Awesome para iconos reales -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- PANTALLA DE CARGA -->
+  <div id="splash">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" width="120" height="120" fill="white">
+        <path d="M0 50L50 0L100 50L50 100L0 50Z" />
+        <path d="M25 50L50 25L75 50L50 75L25 50Z" />
+      </svg>
+    </div>
+    <h1>YellowPOS</h1>
+    <div class="loader"></div>
+  </div>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="login">
+    <div class="login-container">
+      <div class="login-header" id="datetime"></div>
+
+      <div class="logo">
+        <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+          <path d="M0 50L50 0L100 50L50 100L0 50Z" fill="#E91E63"/>
+          <path d="M25 50L50 25L75 50L50 75L25 50Z" fill="#1A237E"/>
+        </svg>
+        <h1>YellowPOS</h1>
+      </div>
+
+      <form method="POST">
+        <div class="user-entry">
+          <label>USUARIO</label>
+          <select id="userSelect" name="user">
+          <option value="1">Administrador</option>
+          </select>
+        </div>
+
+        <div class="pin-entry">
+          <label>PIN</label>
+          <input type="password" id="pinInput" name="pin" maxlength="4" placeholder="••••" readonly />
+        </div>
+
+        <div class="keypad">
+          <button type="button" data-value="1">1</button>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="3">3</button>
+          <button type="button" data-value="4">4</button>
+          <button type="button" data-value="5">5</button>
+          <button type="button" data-value="6">6</button>
+          <button type="button" data-value="7">7</button>
+          <button type="button" data-value="8">8</button>
+          <button type="button" data-value="9">9</button>
+          <button type="button" id="clear">X</button>
+          <button type="button" data-value="0">0</button>
+          <button type="submit" id="enter">Enter</button>
+        </div>
+      </form>
+
+      <div class="license-info">
+        <p>Licensed To :</p>
+        <p class="pin-hint">Admin PIN: 1234</p>
+        <p class="pin-warning">Changing PIN will hide this hint</p>
+        <button class="power-btn">Power</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

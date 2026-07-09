@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YellowPOS - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+</head>
+
+<body>
+    <!-- DASHBOARD CON ICONOS REALES -->
+    <div id="dashboard" style="display: block;">
+        <div class="dash-header">
+            <div class="version">YellowPOS 5.7.22</div>
+            <div id="dashTime"></div>
+        </div>
+
+        <div class="grid">
+            <div class="tile"> <!-- onclick="alert('Work Periods')" -->
+                <i class="fas fa-calendar-alt"></i>
+                Work Periods
+            </div>
+            <div class="tile"> <!-- onclick="alert('POS')"> -->
+                <i class="fas fa-desktop"></i>
+                POS
+            </div>
+            <div class="tile"> <!-- onclick="alert('Tickets')"> -->
+                <i class="fas fa-receipt"></i>
+                Tickets
+            </div>
+            <div class="tile"> <!-- onclick="alert('Accounts')"> -->
+                <i class="fas fa-calculator"></i>
+                Accounts
+            </div>
+            <div class="tile"> <!-- onclick="alert('TimeClock')"> -->
+                <i class="fas fa-clock"></i>
+                TimeClock
+            </div>
+            <div class="tile"> <!-- onclick="alert('Warehouses')"> -->
+                <i class="fas fa-warehouse"></i>
+                Warehouses
+            </div>
+            <div class="tile"> <!-- onclick="alert('Yellow Market')"> -->
+                <i class="fas fa-globe"></i>
+                Yellow Market
+            </div>
+            <div class="tile"> <!-- onclick="alert('Reports')"> -->
+                <i class="fas fa-chart-bar"></i>
+                Reports
+            </div>
+            <div class="tile"> <!-- onclick="alert('Manage')"> -->
+                <i class="fas fa-cog"></i>
+                Manage
+            </div>
+            <div class="tile logout-tile"> <!-- onclick="logout()"> -->
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </div>
+        </div>
+
+        <div class="watermark">
+            Activar Windows<br>Ve a Configuración para activar Windows.
+        </div>
+    </div>
+
+    <script src="{{url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>
