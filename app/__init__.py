@@ -3,6 +3,7 @@ from config import Config #toda la configuraciòn de la aplicacion esta en confi
 from app.database import db #ve a la carpeta database, abre el archivo __init__.py y trae el objeto db
 from app.models.user import User
 
+
 def create_app():
     app = Flask(__name__)
 
@@ -24,7 +25,10 @@ def create_app():
     
     #cambio a:
     from app.routes.auth import auth
+    from app.routes.users import users
+
     app.register_blueprint(auth)
+    app.register_blueprint(users)
     
     
     return app #este return entrega la aplicaciòn a run.py

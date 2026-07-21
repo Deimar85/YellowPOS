@@ -41,7 +41,12 @@
         <div class="user-entry">
           <label>USUARIO</label>
           <select id="userSelect" name="user">
-          <option value="1">Administrador</option>
+
+            <!--Jinga por cada usuario que Flask envía(usuarios), jinga crea una opción-->
+            {% for usuario in usuarios %}
+              <option value="{{ usuario.id }}"> {{ usuario.name }} </option> 
+            
+            {% endfor %}
           </select>
         </div>
 
@@ -49,6 +54,11 @@
           <label>PIN</label>
           <input type="password" id="pinInput" name="pin" maxlength="4" placeholder="••••" readonly />
         </div>
+
+        <!--Mostrar el mensaje de "Pin incorrecto en el navegador"-->
+        {% if error %} <!--Es Jinja2, el motor de plantillas de Flask -->
+          <p class="error-message">{{ error }}</p>
+        {% endif %}
 
         <div class="keypad">
           <button type="button" data-value="1">1</button>

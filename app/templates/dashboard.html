@@ -14,6 +14,10 @@
     <!-- DASHBOARD CON ICONOS REALES -->
     <div id="dashboard" style="display: block;">
         <div class="dash-header">
+            <div class="welcome-panel">
+                <h2>Bienvenido {{ usuario.name }}</h2>
+                <p>Rol: {{ usuario.role}}</p>
+            </div>
             <div class="version">YellowPOS 5.7.22</div>
             <div id="dashTime"></div>
         </div>
@@ -54,6 +58,10 @@
             <div class="tile"> <!-- onclick="alert('Manage')"> -->
                 <i class="fas fa-cog"></i>
                 Manage
+            </div>
+            <div class="tile" onclick="window.location.href='/users'">
+                <i class="fas fa-users"></i>
+                Usuarios
             </div>
             <div class="tile logout-tile"> <!-- onclick="logout()"> -->
                 <i class="fas fa-sign-out-alt"></i>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Editar Usuario</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+
+</head>
+
+<body>
+    <h1>Editar Usuario</h1>
+    <hr>
+
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <p>
+            <label>Nombre</label><br>
+            <input type="text" name="name" value="{{ usuario.name }}" required>
+        </p>
+        <p>
+            <label>PIN</label><br>
+            <input type="text" name="pin" value="{{ usuario.pin }}" required>
+        </p>
+        <p>
+            <label>Rol</label><br>
+            <select name="role">
+                <option value="ADMIN" {% if usuario.role=="ADMIN" %}selected{% endif %}>ADMIN</option>
+                <option value="SUPERVISOR" {% if usuario.role=="SUPERVISOR" %}selected{% endif %}>SUPERVISOR</option>
+                <option value="CAJERO" {% if usuario.role=="CAJERO" %}selected{% endif %}>CAJERO</option>
+            </select>
+        </p>
+        <button>Guardar Usuario</button>
+    </form>
+
+</body>
+</html>

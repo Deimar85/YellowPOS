@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Nuevo Usuario</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+
+</head>
+
+<body>
+    <h1>Nuevo Usuario</h1>
+    <hr>
+
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <p>
+            <label>Nombre</label><br>
+            <input type="text" name="name" required>
+        </p>
+        <p>
+            <label>PIN</label><br>
+            <input type="password" name="pin" maxlength="4" required>
+        </p>
+        <p>
+            <label>Rol</label><br>
+            <select name="role">
+                <option value="ADMIN">ADMIN</option>
+                <option value="SUPERVISOR">SUPERVISOR</option>
+                <option value="CAJERO">CAJERO</option>
+            </select>
+        </p>
+        <button>Guardar Usuario</button>
+    </form>
+
+</body>
+</html>

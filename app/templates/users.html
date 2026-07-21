@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/users.css') }}">
+
+</head>
+<body>
+    <div class="header">
+        <h1>Administración de Usuarios</h1>
+        <a href="{{ url_for('users.new_user') }}">
+
+            <button class="btn-new">+ Nuevo Usuario</button>
+        </a>    
+    </div>
+    
+    <hr>
+    <table class="users-table">
+        <tr>
+            <th>ID</th> <!--th pone texto en negrita y centrado  por defecto-->
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for usuario in usuarios %}
+
+        <tr>
+            <td>{{ usuario.id }}</td> <!--td define una celda de datos normal-->
+            <td>{{ usuario.name }}</td>
+            <td>{{ usuario.role }}</td>
+            <td>
+                {% if usuario.active %}
+                🟢 Activo
+
+                {% else %}
+                🔴 Inactivo
+
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('users.edit_user', id=usuario.id) }}">✏ Editar</a>
+                |
+                <a href="{{ url_for('users.toggle_user', id=usuario.id) }}">
+                    
+                    {% if usuario.active %}
+                        🔒 Desactivar
+                    
+                    {% else %}
+                        🔓 Activar
+                    {% endif %}
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+    
+</body>
+</html>

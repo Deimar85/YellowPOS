@@ -231,3 +231,28 @@ body {
         font-size: 1.3rem;
     }
 }
+
+/*Estilo al error de PIN incorrecto*/
+.error-message{
+    color: #d32f2f;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+/*Estilo Bienvenido "nombre usuario" */
+.welcome-panel{
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.welcome-panel h2{
+    color: #1a237e;
+    margin-bottom: 5px;
+}
+
+.welcome-panel p{
+    color: #666;
+    font-size: 1rem;
+}
