@@ -18,7 +18,8 @@ def create_app():
     #Extensiones
     #Seguridad
 
-    #Rutas: cambio de:
+    #---------------------Rutas: ----------------------------------
+    # cambio de:
     #@app.route("/")
     #def index():
         #return "<h1>Bienvenido a YellowPOS</h1>"
@@ -26,9 +27,11 @@ def create_app():
     #cambio a:
     from app.routes.auth import auth
     from app.routes.users import users
+    from app.routes.products import products
 
-    app.register_blueprint(auth)
-    app.register_blueprint(users)
+    app.register_blueprint(auth) #registrar Blueprint autenticación
+    app.register_blueprint(users) #registrar Blueprint usuarios
+    app.register_blueprint(products) #registrar Blueprint productos
     
     
     return app #este return entrega la aplicaciòn a run.py

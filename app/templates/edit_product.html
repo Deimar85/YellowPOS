@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+</head>
+
+<body>
+    <h1>Editar Producto</h1>
+
+    {% if error %}
+    <p style="color:red;"> {{ error }} </p>
+    {% endif %}
+
+    <form method="POST">
+        {% include "_product_form.html" %}
+
+        <button type="submit">Actualizar Producto</button>
+    </form>
+    
+</body>
+</html>

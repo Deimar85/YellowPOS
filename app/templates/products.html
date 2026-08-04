@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Administración de Productos</h1>
+
+        <a href="{{ url_for('products.new_product') }}"> <!--El botón abrirá el formulario-->
+            <button class="btn-new"> + Nuevo Producto </button>
+        </a>
+        
+    </div>
+    
+    <hr>
+
+    <table class="products-table">
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for producto in productos %}
+
+        <tr>
+            <td>{{ producto.id }}</td>
+            <td>{{ producto.code }}</td>
+            <td>{{ producto.name }}</td>
+            <td>{{ producto.category }}</td>
+            <td>{{ producto.price }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>
+                {% if producto.active %}
+                🟢 Activo
+
+                {% else %}
+                🔴 Inactivo
+
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('products.edit_product', product_id=producto.id) }}">✏ Editar</a>
+                <!--products.edit_product = nombre del archivo.NombreFuncion-->
+                <!-- product_id más adelante escribiremos una ruta como esta: @products.route("products/edit/<int:product_id>")-->
+                
+                |
+
+                <a href="{{ url_for('products.toggle_product', product_id=producto.id) }}">
+                    <!--si el producto esta activo: Editar | Inactivar. si esta inactivo: Editar | Activar-->
+                    {% if producto.active %}
+                        🔒 Desactivar
+
+                    {% else %}
+                        🔓 Activar
+                        
+                    {% endif %}
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+</body>
+</html>
