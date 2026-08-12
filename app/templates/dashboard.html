@@ -59,13 +59,17 @@
                 <i class="fas fa-cog"></i>
                 Manage
             </div>
-            <div class="tile" onclick="window.location.href='/users'">
+            <div class="tile" onclick="window.location.href='{{ url_for('users.index') }}'">
                 <i class="fas fa-users"></i>
                 Usuarios
             </div>
-            <div class="tile" onclick="window.location.href='/products'">
+            <div class="tile" onclick="window.location.href='{{ url_for('products.index') }}'">
                 <i class="fas fa-box-open"></i>
                 Productos
+            </div>
+            <div class="tile" onclick="window.location.href='{{ url_for('inventory.index') }}'">
+                <i class="fas fa-boxes"></i>
+                Inventario
             </div>
             <div class="tile logout-tile"> <!-- onclick="logout()"> -->
                 <i class="fas fa-sign-out-alt"></i>
@@ -73,9 +77,6 @@
             </div>
         </div>
 
-        <div class="watermark">
-            Activar Windows<br>Ve a Configuración para activar Windows.
-        </div>
     </div>
 
     <script src="{{url_for('static', filename='js/login.js') }}"></script>

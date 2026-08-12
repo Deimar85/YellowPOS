@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Inventario</title>
+</head>
+
+<body>
+    <h1>Editar Inventario</h1>
+
+    <form method="POST">
+        <p>
+            <label>Producto</label><br>
+            <input type="text" value="{{ inventario.product.name }}" readonly> <!--readonly: solo lectura -->
+        </p>
+        <p>
+            <label>Stock</label><br>
+            <input type="number" name="stock" value="{{ inventario.stock }}" min="0" required>
+        </p>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+
+</body>
+</html>

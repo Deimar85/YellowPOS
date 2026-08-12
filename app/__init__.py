@@ -28,10 +28,12 @@ def create_app():
     from app.routes.auth import auth
     from app.routes.users import users
     from app.routes.products import products
+    from app.routes.inventory import inventory
 
     app.register_blueprint(auth) #registrar Blueprint autenticación
     app.register_blueprint(users) #registrar Blueprint usuarios
     app.register_blueprint(products) #registrar Blueprint productos
+    app.register_blueprint(inventory) #registrar Blueprint inventario
     
     
     return app #este return entrega la aplicaciòn a run.py

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/inventory.css') }}">
+</head>
+
+<body>
+    
+    <div class="header">
+        <h1>Administración de Inventario</h1>
+
+        <a href="{{ url_for('inventory.new_inventory') }}"><!--El botón abrirá el formulario-->
+            <button class="btn-new"> + Nuevo Inventario </button>
+        </a>
+
+    </div>
+    <hr>
+
+    <table class="inventory-table">
+        <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Stock</th>
+            <th>Activo</th>
+            <th>Acción</th>
+        </tr>
+
+        <!--Jinja. Navegamos entre dos objetos diferentes Inventario y Product-->
+        {% for inventario in inventarios %}
+
+        <tr>
+            <td>{{ inventario.id }}</td>
+            <td>{{ inventario.product.code }}</td>
+            <td>{{ inventario.product.name }}</td>
+            <td>{{ inventario.product.category }}</td>
+            <td>{{ inventario.stock }}</td>
+            <td>
+                {% if inventario.active %}
+                    🟢 Activo
+                {% else %}
+                    🔴 Inactivo
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('inventory.edit_inventory', id=inventario.id) }}">✏ Editar</a>
+
+                |
+
+                <a href="{{ url_for('inventory.toggle_inventory', id=inventario.id) }}">
+                    {% if inventario.active %}
+                        🔒 Desactivar
+                    {% else %}
+                        🔓 Activar
+                    {% endif %}
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+</body>
+</html>

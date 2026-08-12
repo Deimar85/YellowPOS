@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Inventario</title>
+</head>
+
+<body>
+    <h1>Nuevo Inventario</h1>
+
+    <!--Mostrar el error en pantalla-->
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <p>
+            <label>Producto</label><br>
+            <select name="product_id" required>
+
+                <option value="">Seleccione un producto</option>
+
+                {% for producto in productos %}
+                    <!--El usuario mirará el nombre del producto. El navergador enviará el product_id-->
+                    <option value="{{ producto.id }}">{{ producto.name }}</option>
+                {% endfor %}  
+            </select>
+        </p>
+        <p>
+            <label>Stock</label><br>
+            <input type="number" name="stock" min="0" required>
+        </p>
+
+        <button type="submit">Guardar Inventario</button>
+    </form>
+
+</body>
+</html>

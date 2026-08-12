@@ -3,6 +3,7 @@ from app.database import db
 
 from app.models.user import User
 from app.models.product import Product
+from app.models.inventory import Inventory
 
 app = create_app()
 
